@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Default views for PwrGit's objects: the summary fields only, sized for an
+     agent's context. Collections (Files, Patch, Text, Body) stay on the objects
+     and print when selected. File objects are FileInfo tagged with a PwrGit type
+     ahead of the file-system ones, so these views win; RelativePath (git's own
+     path) is shown instead of the absolute FileInfo path. -->
+<Configuration>
+  <ViewDefinitions>
+
+    <View>
+      <Name>PwrGit.Diff</Name>
+      <ViewSelectedBy><TypeName>PwrGit.Diff</TypeName></ViewSelectedBy>
+      <ListControl><ListEntries><ListEntry><ListItems>
+        <ListItem><PropertyName>Range</PropertyName></ListItem>
+        <ListItem><Label>Compared</Label><ScriptBlock>"$($_.Base)..$($_.Head)"</ScriptBlock></ListItem>
+        <ListItem><Label>Files</Label><ScriptBlock>"$($_.FileCount) ($($_.ByStatus))"</ScriptBlock></ListItem>
+        <ListItem><Label>Lines</Label><ScriptBlock>"+$($_.Added) -$($_.Deleted)"</ScriptBlock></ListItem>
+      </ListItems></ListEntry></ListEntries></ListControl>
+    </View>
+
+    <View>
+      <Name>PwrGit.DiffFile</Name>
+      <ViewSelectedBy><TypeName>PwrGit.DiffFile</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>St</Label><Width>2</Width></TableColumnHeader>
+          <TableColumnHeader><Label>+</Label><Width>6</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>-</Label><Width>6</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Path</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries><TableRowEntry><TableColumnItems>
+          <TableColumnItem><ScriptBlock>$_.PSObject.Properties['Status'] ? $_.Status : ''</ScriptBlock></TableColumnItem>
+          <TableColumnItem><ScriptBlock>$_.PSObject.Properties['Binary'] -and $_.Binary ? 'bin' : $_.Added</ScriptBlock></TableColumnItem>
+          <TableColumnItem><ScriptBlock>$_.PSObject.Properties['Binary'] -and $_.Binary ? '' : $_.Deleted</ScriptBlock></TableColumnItem>
+          <TableColumnItem><ScriptBlock>($_.PSObject.Properties['OldRelativePath'] -and $_.OldRelativePath) ? "$($_.OldRelativePath) -> $($_.RelativePath)" : $_.RelativePath</ScriptBlock></TableColumnItem>
+        </TableColumnItems></TableRowEntry></TableRowEntries>
+      </TableControl>
+    </View>
+
+    <View>
+      <Name>PwrGit.DiffHunk</Name>
+      <ViewSelectedBy><TypeName>PwrGit.DiffHunk</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>@@</Label><Width>24</Width></TableColumnHeader>
+          <TableColumnHeader><Label>+</Label><Width>6</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>-</Label><Width>6</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Section</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries><TableRowEntry><TableColumnItems>
+          <TableColumnItem><ScriptBlock>"-$($_.OldStart),$($_.OldLength) +$($_.NewStart),$($_.NewLength)"</ScriptBlock></TableColumnItem>
+          <TableColumnItem><PropertyName>Added</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>Deleted</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>Heading</PropertyName></TableColumnItem>
+        </TableColumnItems></TableRowEntry></TableRowEntries>
+      </TableControl>
+    </View>
+
+    <View>
+      <Name>PwrGit.Status</Name>
+      <ViewSelectedBy><TypeName>PwrGit.Status</TypeName></ViewSelectedBy>
+      <ListControl><ListEntries><ListEntry><ListItems>
+        <ListItem><Label>Branch</Label><ScriptBlock>$_.Upstream ? "$($_.Branch) -> $($_.Upstream) (+$($_.Ahead) -$($_.Behind))" : "$($_.Branch) (no upstream)"</ScriptBlock></ListItem>
+        <ListItem><Label>Changes</Label><ScriptBlock>"staged $($_.Staged), unstaged $($_.Unstaged), untracked $($_.Untracked)" + ($_.Conflicted ? ", conflicted $($_.Conflicted)" : '')</ScriptBlock></ListItem>
+      </ListItems></ListEntry></ListEntries></ListControl>
+    </View>
+
+    <View>
+      <Name>PwrGit.StatusFile</Name>
+      <ViewSelectedBy><TypeName>PwrGit.StatusFile</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>XY</Label><Width>2</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Path</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries><TableRowEntry><TableColumnItems>
+          <TableColumnItem><ScriptBlock>"$($_.Index)$($_.WorkTree)"</ScriptBlock></TableColumnItem>
+          <TableColumnItem><ScriptBlock>$_.OriginalRelativePath ? "$($_.OriginalRelativePath) -> $($_.RelativePath)" : $_.RelativePath</ScriptBlock></TableColumnItem>
+        </TableColumnItems></TableRowEntry></TableRowEntries>
+      </TableControl>
+    </View>
+
+    <View>
+      <Name>PwrGit.Commit</Name>
+      <ViewSelectedBy><TypeName>PwrGit.Commit</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Hash</Label><Width>9</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Date</Label><Width>16</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Author</Label><Width>16</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Subject</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries><TableRowEntry><TableColumnItems>
+          <TableColumnItem><PropertyName>Hash</PropertyName></TableColumnItem>
+          <TableColumnItem><ScriptBlock>$_.Date.ToString('yyyy-MM-dd HH:mm')</ScriptBlock></TableColumnItem>
+          <TableColumnItem><PropertyName>Author</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>Subject</PropertyName></TableColumnItem>
+        </TableColumnItems></TableRowEntry></TableRowEntries>
+      </TableControl>
+    </View>
+
+    <View>
+      <Name>PwrGit.CommitDetail</Name>
+      <ViewSelectedBy><TypeName>PwrGit.CommitDetail</TypeName></ViewSelectedBy>
+      <ListControl><ListEntries><ListEntry><ListItems>
+        <ListItem><Label>Commit</Label><ScriptBlock>"$($_.Hash) (signature $($_.Signature)$($_.Signer ? ", $($_.Signer)" : ''))"</ScriptBlock></ListItem>
+        <ListItem><Label>Author</Label><ScriptBlock>"$($_.Author) &lt;$($_.AuthorEmail)&gt; $($_.Date.ToString('yyyy-MM-dd HH:mm'))"</ScriptBlock></ListItem>
+        <ListItem><Label>Parents</Label><ScriptBlock>($_.Parents | ForEach-Object { $_.Substring(0, 7) }) -join ' '</ScriptBlock></ListItem>
+        <ListItem><PropertyName>Subject</PropertyName></ListItem>
+        <ListItem><Label>Diff</Label><ScriptBlock>"$($_.Diff.FileCount) files ($($_.Diff.ByStatus)), +$($_.Diff.Added) -$($_.Diff.Deleted)"</ScriptBlock></ListItem>
+      </ListItems></ListEntry></ListEntries></ListControl>
+    </View>
+
+    <View>
+      <Name>PwrGit.BlameLine</Name>
+      <ViewSelectedBy><TypeName>PwrGit.BlameLine</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Line</Label><Width>6</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Hash</Label><Width>9</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Date</Label><Width>16</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Author</Label><Width>16</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Text</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries><TableRowEntry><TableColumnItems>
+          <TableColumnItem><PropertyName>LineNo</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>Hash</PropertyName></TableColumnItem>
+          <TableColumnItem><ScriptBlock>$_.Date.ToString('yyyy-MM-dd HH:mm')</ScriptBlock></TableColumnItem>
+          <TableColumnItem><PropertyName>Author</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>Text</PropertyName></TableColumnItem>
+        </TableColumnItems></TableRowEntry></TableRowEntries>
+      </TableControl>
+    </View>
+
+    <View>
+      <Name>PwrGit.GrepMatch</Name>
+      <ViewSelectedBy><TypeName>PwrGit.GrepMatch</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Rev</Label><Width>9</Width></TableColumnHeader>
+          <TableColumnHeader><Label>+-</Label><Width>2</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Where</Label><Width>56</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Text</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries><TableRowEntry><TableColumnItems>
+          <TableColumnItem><PropertyName>Revision</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>Change</PropertyName></TableColumnItem>
+          <TableColumnItem><ScriptBlock>"$($_.RelativePath):$($_.LineNo)"</ScriptBlock></TableColumnItem>
+          <TableColumnItem><ScriptBlock>$_.Text.Trim()</ScriptBlock></TableColumnItem>
+        </TableColumnItems></TableRowEntry></TableRowEntries>
+      </TableControl>
+    </View>
+
+    <View>
+      <Name>PwrGit.GrepFile</Name>
+      <ViewSelectedBy><TypeName>PwrGit.GrepFile</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Count</Label><Width>6</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Rev</Label><Width>9</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Path</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries><TableRowEntry><TableColumnItems>
+          <TableColumnItem><PropertyName>Count</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>Revision</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>RelativePath</PropertyName></TableColumnItem>
+        </TableColumnItems></TableRowEntry></TableRowEntries>
+      </TableControl>
+    </View>
+
+    <View>
+      <Name>PwrGit.CommitResult</Name>
+      <ViewSelectedBy><TypeName>PwrGit.CommitResult</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Hash</Label><Width>9</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Files</Label><Width>5</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Sig</Label><Width>3</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Subject</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries><TableRowEntry><TableColumnItems>
+          <TableColumnItem><PropertyName>Hash</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>Files</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>Signature</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>Subject</PropertyName></TableColumnItem>
+        </TableColumnItems></TableRowEntry></TableRowEntries>
+      </TableControl>
+    </View>
+
+    <View>
+      <Name>PwrGit.PushResult</Name>
+      <ViewSelectedBy><TypeName>PwrGit.PushResult</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Pushed</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Range</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries><TableRowEntry><TableColumnItems>
+          <TableColumnItem><ScriptBlock>"$($_.Remote)/$($_.Branch)"</ScriptBlock></TableColumnItem>
+          <TableColumnItem><ScriptBlock>$_.UpToDate ? 'up to date' : "$($_.From ?? '(new)')..$($_.To)"</ScriptBlock></TableColumnItem>
+        </TableColumnItems></TableRowEntry></TableRowEntries>
+      </TableControl>
+    </View>
+
+    <View>
+      <Name>PwrGit.PullRequestThread</Name>
+      <ViewSelectedBy><TypeName>PwrGit.PullRequestThread</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Id</Label><Width>11</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Author</Label><Width>18</Width></TableColumnHeader>
+          <TableColumnHeader><Label>State</Label><Width>8</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Re</Label><Width>3</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Last</Label><Width>18</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Where</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries><TableRowEntry><TableColumnItems>
+          <TableColumnItem><PropertyName>Id</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>Author</PropertyName></TableColumnItem>
+          <TableColumnItem><ScriptBlock>$_.Kind -eq 'Comment' ? 'comment' : ($_.Resolved ? 'resolved' : ($_.Outdated ? 'outdated' : 'open'))</ScriptBlock></TableColumnItem>
+          <TableColumnItem><PropertyName>Replies</PropertyName></TableColumnItem>
+          <TableColumnItem><PropertyName>LastReplyBy</PropertyName></TableColumnItem>
+          <TableColumnItem><ScriptBlock>$_.RelativePath ? "$($_.RelativePath):$($_.Line)" : ''</ScriptBlock></TableColumnItem>
+        </TableColumnItems></TableRowEntry></TableRowEntries>
+      </TableControl>
+    </View>
+
+  </ViewDefinitions>
+</Configuration>
