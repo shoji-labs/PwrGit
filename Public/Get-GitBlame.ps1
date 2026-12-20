@@ -51,8 +51,11 @@ function Get-GitBlame {
     .EXAMPLE
         # Blame every file the working tree has changed.
         Get-GitStatus -Detailed | ForEach-Object Files | Get-GitBlame
+
+    .LINK
+        https://shoji-labs.github.io/docs/pwrgit/get-gitblame
     #>
-    [CmdletBinding()]
+    [CmdletBinding(HelpUri = 'https://shoji-labs.github.io/docs/pwrgit/get-gitblame')]
     [OutputType([pscustomobject])]
     param(
         [Parameter(Mandatory, Position = 0, ValueFromPipeline, ValueFromPipelineByPropertyName)]

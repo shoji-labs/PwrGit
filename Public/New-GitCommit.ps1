@@ -21,8 +21,11 @@ function New-GitCommit {
         New-GitCommit -All -Message 'fix: handle empty input'
     .EXAMPLE
         New-GitCommit -Path docs/README.md -Only -Message 'docs: fix a link'
+
+    .LINK
+        https://shoji-labs.github.io/docs/pwrgit/new-gitcommit
     #>
-    [CmdletBinding(SupportsShouldProcess)]
+    [CmdletBinding(SupportsShouldProcess, HelpUri = 'https://shoji-labs.github.io/docs/pwrgit/new-gitcommit')]
     [OutputType([pscustomobject])]
     param(
         [Parameter(Mandatory)]

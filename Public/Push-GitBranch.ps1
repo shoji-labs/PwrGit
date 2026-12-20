@@ -11,8 +11,11 @@ function Push-GitBranch {
         Default: origin.
     .EXAMPLE
         Push-GitBranch
+
+    .LINK
+        https://shoji-labs.github.io/docs/pwrgit/push-gitbranch
     #>
-    [CmdletBinding(SupportsShouldProcess)]
+    [CmdletBinding(SupportsShouldProcess, HelpUri = 'https://shoji-labs.github.io/docs/pwrgit/push-gitbranch')]
     [OutputType([pscustomobject])]
     param([string] $Remote = 'origin')
 

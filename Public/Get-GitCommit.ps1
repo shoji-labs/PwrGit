@@ -25,8 +25,11 @@ function Get-GitCommit {
         Get-GitCommit HEAD~1
     .EXAMPLE
         Get-GitLog main..HEAD | Get-GitCommit | ForEach-Object Files
+
+    .LINK
+        https://shoji-labs.github.io/docs/pwrgit/get-gitcommit
     #>
-    [CmdletBinding()]
+    [CmdletBinding(HelpUri = 'https://shoji-labs.github.io/docs/pwrgit/get-gitcommit')]
     [OutputType([pscustomobject])]
     param(
         [Parameter(Position = 0, ValueFromPipeline)]

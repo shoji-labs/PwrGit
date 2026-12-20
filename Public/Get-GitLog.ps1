@@ -71,8 +71,11 @@ function Get-GitLog {
         Get-GitLog -AllRefs -DiffFilter D -Path '*Parse-GitCommit*' -Count 1
     .EXAMPLE
         Get-GitLog -Author 'jdoe' -Since '1 month ago' -MessagePattern '^fix' -Count 50
+
+    .LINK
+        https://shoji-labs.github.io/docs/pwrgit/get-gitlog
     #>
-    [CmdletBinding()]
+    [CmdletBinding(HelpUri = 'https://shoji-labs.github.io/docs/pwrgit/get-gitlog')]
     [OutputType([pscustomobject])]
     param(
         [Parameter(Position = 0)]
