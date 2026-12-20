@@ -15,8 +15,11 @@ function Get-GitStatus {
         Get-GitStatus
     .EXAMPLE
         (Get-GitStatus -Detailed).Files | Where-Object WorkTree -eq 'M'
+
+    .LINK
+        https://shoji-labs.github.io/docs/pwrgit/get-gitstatus
     #>
-    [CmdletBinding()]
+    [CmdletBinding(HelpUri = 'https://shoji-labs.github.io/docs/pwrgit/get-gitstatus')]
     [OutputType([pscustomobject])]
     param([switch] $Detailed)
 

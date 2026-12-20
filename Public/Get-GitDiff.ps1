@@ -37,8 +37,11 @@ function Get-GitDiff {
         $d = Get-GitDiff 'origin/main...HEAD'; $d.Files | Where-Object Status -eq 'A'
     .EXAMPLE
         (Get-GitDiff HEAD~1).Files[0].GetPatch()
+
+    .LINK
+        https://shoji-labs.github.io/docs/pwrgit/get-gitdiff
     #>
-    [CmdletBinding()]
+    [CmdletBinding(HelpUri = 'https://shoji-labs.github.io/docs/pwrgit/get-gitdiff')]
     [OutputType([pscustomobject])]
     param(
         [Parameter(Position = 0)]

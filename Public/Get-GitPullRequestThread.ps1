@@ -24,8 +24,11 @@ function Get-GitPullRequestThread {
     .EXAMPLE
         Get-GitPullRequestThread -Number 11 -IncludeComments -ExcludeAuthor 'github-actions[bot]' |
             Where-Object { $_.LastReplyBy -ne '<your-login>' }
+
+    .LINK
+        https://shoji-labs.github.io/docs/pwrgit/get-gitpullrequestthread
     #>
-    [CmdletBinding()]
+    [CmdletBinding(HelpUri = 'https://shoji-labs.github.io/docs/pwrgit/get-gitpullrequestthread')]
     [OutputType([pscustomobject])]
     param(
         [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]

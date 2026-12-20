@@ -65,8 +65,11 @@ function Find-GitContent {
         # Every place a string ever existed, and the commits that added or removed it.
         $h = Find-GitContent 'OldApiName' -AllHistory -SimpleMatch -Path '*.cs'
         $h | Group-Object { $_.Commit.Hash } | Select-Object Count, Name
+
+    .LINK
+        https://shoji-labs.github.io/docs/pwrgit/find-gitcontent
     #>
-    [CmdletBinding(DefaultParameterSetName = 'Tree')]
+    [CmdletBinding(DefaultParameterSetName = 'Tree', HelpUri = 'https://shoji-labs.github.io/docs/pwrgit/find-gitcontent')]
     [OutputType([pscustomobject], [System.IO.FileInfo])]
     param(
         [Parameter(Mandatory, Position = 0)]

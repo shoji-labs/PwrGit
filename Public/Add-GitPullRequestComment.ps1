@@ -15,8 +15,11 @@ function Add-GitPullRequestComment {
         Id of a review comment to reply under (Get-GitPullRequestThread's Id).
     .EXAMPLE
         Add-GitPullRequestComment -ReplyTo 123456 -Text 'Fixed in 1a2b3c4.'
+
+    .LINK
+        https://shoji-labs.github.io/docs/pwrgit/add-gitpullrequestcomment
     #>
-    [CmdletBinding(SupportsShouldProcess)]
+    [CmdletBinding(SupportsShouldProcess, HelpUri = 'https://shoji-labs.github.io/docs/pwrgit/add-gitpullrequestcomment')]
     [OutputType([string])]
     param(
         [int] $Number,
